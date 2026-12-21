@@ -35,4 +35,4 @@ Protected endpoints memakai `Authorization: Bearer <access_token>`. Access token
 Import `postman/OpenJob-RESTful-API-v1.postman_collection.json`. Jalankan request sesuai urutan dan isi collection variables.
 
 ## ERD
-Lihat `docs/ERD-OpenJob-versi-1.png`.
+Lihat [ERD-OpenJob-versi-1.svg](docs/ERD-OpenJob-versi-1.svg).
