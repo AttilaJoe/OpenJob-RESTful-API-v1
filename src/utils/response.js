@@ -1,0 +1,1 @@
+exports.success = (res, message, data, status = 200) => res.status(status).json({ status: 'success', message, data });
