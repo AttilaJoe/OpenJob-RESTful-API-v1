@@ -14,7 +14,7 @@ app.get('/health', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 app.use('/', routes);
-app.use((req, res) => res.status(404).json({ status: 'fail', message: 'Endpoint tidak ditemukan.' }));
+app.use((req, res) => res.status(404).json({ status: 'failed', message: 'Endpoint tidak ditemukan.' }));
 app.use(errorHandler);
 const host = process.env.HOST || '0.0.0.0';
 const port = Number(process.env.PORT || 5000);
