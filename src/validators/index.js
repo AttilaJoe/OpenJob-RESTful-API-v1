@@ -1,0 +1,11 @@
+const Joi = require('joi');
+const id = Joi.number().integer().positive().required();
+exports.register = Joi.object({ name: Joi.string().min(2).max(100).required(), email: Joi.string().email().max(150).required(), password: Joi.string().min(8).required() });
+exports.login = Joi.object({ email: Joi.string().email().required(), password: Joi.string().required() });
+exports.id = Joi.object({ id });
+exports.company = Joi.object({ name: Joi.string().min(2).max(150).required(), description: Joi.string().allow('', null), website: Joi.string().uri().allow('', null), location: Joi.string().allow('', null) });
+exports.category = Joi.object({ name: Joi.string().min(2).max(100).required() });
+exports.job = Joi.object({ company_id: id, category_id: id, title: Joi.string().min(3).max(180).required(), description: Joi.string().min(10).required(), location: Joi.string().allow('', null), employment_type: Joi.string().allow('', null), salary_min: Joi.number().integer().min(0).allow(null), salary_max: Joi.number().integer().min(0).allow(null), deadline: Joi.date().iso().allow(null) }).custom((v, h) => v.salary_min != null && v.salary_max != null && v.salary_min > v.salary_max ? h.error('any.invalid') : v);
+exports.application = Joi.object({ job_id: id, cover_letter: Joi.string().allow('', null) });
+exports.applicationStatus = Joi.object({ status: Joi.string().valid('submitted', 'reviewing', 'accepted', 'rejected').required() });
+exports.refresh = Joi.object({ refreshToken: Joi.string().required() });
