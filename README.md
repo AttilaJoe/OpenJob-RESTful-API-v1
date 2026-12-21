@@ -13,11 +13,12 @@ REST API platform pencarian lowongan kerja menggunakan Express.js, PostgreSQL, n
 
 ## Instalasi
 1. Gunakan Node.js 18+ dan PostgreSQL 13+.
-2. Jalankan `npm install`.
-3. Salin `.env.example` menjadi `.env`, lalu isi kredensial PostgreSQL dan secret JWT.
-4. Buat database sesuai `PGDATABASE`.
-5. Jalankan `npm run migrate:up`.
-6. Jalankan server dengan `npm run start:dev`.
+2. Untuk pengujian dari kondisi awal, gunakan database PostgreSQL baru/kosong. Migration versi ini membuat setiap tabel melalui file terpisah.
+3. Jalankan `npm install`.
+4. Salin `.env.example` menjadi `.env`, lalu isi kredensial PostgreSQL dan secret JWT.
+5. Buat database sesuai `PGDATABASE`.
+6. Jalankan `npm run migrate:up`.
+7. Jalankan server dengan `npm run start:dev` (default port 3000).
 
 ## Environment variables
 `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGHOST`, `PGPORT`, `HOST`, `PORT`, `ACCESS_TOKEN_KEY`, `REFRESH_TOKEN_KEY`.
