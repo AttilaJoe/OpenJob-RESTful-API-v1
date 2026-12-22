@@ -4,15 +4,22 @@ const TTL_SECONDS = 60 * 60;
 let client;
 let connectionPromise;
 
-const getClient = async () => {
+const getRedisUrl = () => {
   const configuredHost = process.env.REDIS_HOST;
   if (!configuredHost) return null;
+  if (/^rediss?:\/\//i.test(configuredHost)) return configuredHost;
+
+  const hostWithOptionalPort = configuredHost.includes(':')
+    ? configuredHost
+    : configuredHost + ':' + (process.env.REDIS_PORT || '6379');
+  return 'redis://' + hostWithOptionalPort;
+};
+
+const getClient = async () => {
+  const url = getRedisUrl();
+  if (!url) return null;
 
   if (!client) {
-    const url = /^rediss?:\/\//i.test(configuredHost)
-      ? configuredHost
-      : 'redis://' + configuredHost + ':' + (process.env.REDIS_PORT || '6379');
-
     client = createClient({ url });
     client.on('error', (error) => console.error('Redis error:', error.message));
     connectionPromise = client.connect().catch((error) => {
