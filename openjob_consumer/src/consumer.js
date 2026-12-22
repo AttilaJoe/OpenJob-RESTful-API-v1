@@ -14,7 +14,7 @@ const getConnectionUrl = () => {
     throw new Error('RABBITMQ_HOST belum dikonfigurasi pada openjob_consumer/.env.');
   }
 
-  if (/^amqps?:\\/\\//i.test(host)) return host;
+  if (/^amqps?:\/\//i.test(host)) return host;
 
   const user = encodeURIComponent(process.env.RABBITMQ_USER || 'guest');
   const password = encodeURIComponent(process.env.RABBITMQ_PASSWORD || 'guest');
