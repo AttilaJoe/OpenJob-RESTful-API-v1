@@ -277,7 +277,10 @@ router.post('/applications', auth, validate(v.application), asyncRoute(async (re
     'applications:user:' + rows[0].user_id,
     'applications:job:' + rows[0].job_id,
   );
-  publishApplicationCreated(String(rows[0].id)).catch((error) => {
+  await Promise.race([
+    publishApplicationCreated(String(rows[0].id)),
+    new Promise((resolve) => setTimeout(resolve, 2500)),
+  ]).catch((error) => {
     console.error('Gagal mengirim event application.created ke RabbitMQ:', error.message);
   });
   success(res, 'Lamaran berhasil dikirim.', publicRow(rows[0]), 201);
