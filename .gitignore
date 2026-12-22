@@ -3,3 +3,6 @@ node_modules/
 coverage/
 .DS_Store
 npm-debug.log*
+
+# Uploaded documents are stored locally and must not be committed.
+uploads/
