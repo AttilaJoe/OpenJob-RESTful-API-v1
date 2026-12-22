@@ -8,7 +8,6 @@ const v = require('../validators');
 const { success } = require('../utils/response');
 
 const router = express.Router();
-router.use('/documents', require('./documents'));
 const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const isPositiveId = (value) => /^[1-9]\d*$/.test(String(value));
 const publicRow = (row) => {
@@ -27,11 +26,11 @@ const badRequest = (res, message = 'Data tidak valid.') => res.status(400).json(
 const queryRows = async (sql, params = []) => (await db.query(sql, params)).rows;
 
 router.post('/users', validate(v.register), asyncRoute(async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, role = 'jobseeker' } = req.body;
   const passwordHash = await bcrypt.hash(password, 12);
   const rows = await queryRows(
-    'INSERT INTO users(name, email, password) VALUES($1, $2, $3) RETURNING id, name, email, role, created_at',
-    [name, email, passwordHash],
+    'INSERT INTO users(name, email, password, role) VALUES($1, $2, $3, $4) RETURNING id, name, email, role, created_at',
+    [name, email, passwordHash, role],
   );
   success(res, 'Registrasi berhasil.', publicRow(rows[0]), 201);
 }));
