@@ -11,7 +11,7 @@ const router = express.Router();
 const uploadDirectory = path.resolve(__dirname, '../../uploads/documents');
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
-const isPositiveId = (value) => /^[1-9]\\d*$/.test(String(value));
+const isPositiveId = (value) => /^[1-9]\d*$/.test(String(value));
 
 const storage = multer.diskStorage({
   destination: (req, file, callback) => {
