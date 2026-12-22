@@ -1,7 +1,7 @@
 {
   "name": "openjob-restful-api-v1",
   "version": "1.0.0",
-  "description": "OpenJob RESTful API V2 - Express, PostgreSQL, Redis, RabbitMQ and Nodemailer",
+  "description": "OpenJob RESTful API V2 - Express, PostgreSQL, Redis and RabbitMQ",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
