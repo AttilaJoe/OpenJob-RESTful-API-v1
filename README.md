@@ -13,7 +13,7 @@ REST API platform pencarian lowongan kerja menggunakan Express.js, PostgreSQL, n
 
 ## Instalasi
 1. Gunakan Node.js 18+ dan PostgreSQL 13+.
-2. Untuk pengujian dari kondisi awal, gunakan database PostgreSQL baru/kosong. Migration versi ini membuat setiap tabel melalui file terpisah.
+2. Untuk pengujian dari kondisi awal, gunakan database PostgreSQL baru/kosong. Migration dibuat menggunakan CLI `node-pg-migrate` dan setiap tabel memiliki file migration terpisah.
 3. Jalankan `npm install`.
 4. Salin `.env.example` menjadi `.env`, lalu isi kredensial PostgreSQL dan secret JWT.
 5. Buat database sesuai `PGDATABASE`.
@@ -36,4 +36,4 @@ Protected endpoints memakai `Authorization: Bearer <access_token>`. Access token
 Import `postman/OpenJob-RESTful-API-v1.postman_collection.json`. Jalankan request sesuai urutan dan isi collection variables.
 
 ## ERD
-Lihat [ERD-OpenJob-versi-1.svg](docs/ERD-OpenJob-versi-1.svg).
+Lihat [ERD-OpenJob-versi-1.png](docs/ERD-OpenJob-versi-1.png).

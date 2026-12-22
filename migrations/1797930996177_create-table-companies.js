@@ -1,18 +1,12 @@
-/**
- * @type {import('node-pg-migrate').ColumnDefinitions | undefined}
- */
-exports.shorthands = undefined;
+exports.up = (pgm) => {
+  pgm.createTable('companies', {
+    id: 'id',
+    name: { type: 'varchar(150)', notNull: true, unique: true },
+    description: 'text',
+    website: 'text',
+    location: 'varchar(150)',
+    created_at: { type: 'timestamptz', notNull: true, default: pgm.func('current_timestamp') },
+  });
+};
 
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-exports.up = (pgm) => {};
-
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-exports.down = (pgm) => {};
+exports.down = (pgm) => pgm.dropTable('companies');

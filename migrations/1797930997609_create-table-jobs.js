@@ -1,18 +1,20 @@
-/**
- * @type {import('node-pg-migrate').ColumnDefinitions | undefined}
- */
-exports.shorthands = undefined;
+exports.up = (pgm) => {
+  pgm.createTable('jobs', {
+    id: 'id',
+    company_id: { type: 'integer', notNull: true, references: 'companies', onDelete: 'CASCADE' },
+    category_id: { type: 'integer', notNull: true, references: 'categories', onDelete: 'RESTRICT' },
+    title: { type: 'varchar(180)', notNull: true },
+    description: { type: 'text', notNull: true },
+    location: 'varchar(150)',
+    employment_type: 'varchar(50)',
+    salary_min: 'integer',
+    salary_max: 'integer',
+    deadline: 'date',
+    created_at: { type: 'timestamptz', notNull: true, default: pgm.func('current_timestamp') },
+  });
+  pgm.createIndex('jobs', ['title']);
+  pgm.createIndex('jobs', ['company_id']);
+  pgm.createIndex('jobs', ['category_id']);
+};
 
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-exports.up = (pgm) => {};
-
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-exports.down = (pgm) => {};
+exports.down = (pgm) => pgm.dropTable('jobs');
