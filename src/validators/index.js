@@ -8,6 +8,11 @@ exports.register = Joi.object({
   password: Joi.string().min(8).required(),
   role: Joi.string().valid('user', 'company', 'jobseeker', 'admin').optional(),
 });
+exports.userUpdate = Joi.object({
+  name: Joi.string().min(2).max(100),
+  email: Joi.string().email().max(150),
+  password: Joi.string().min(8),
+}).min(1);
 exports.login = Joi.object({
   email: Joi.string().email().required(),
   password: Joi.string().required(),
