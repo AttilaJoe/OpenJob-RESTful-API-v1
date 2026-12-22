@@ -8,6 +8,7 @@ const v = require('../validators');
 const { success } = require('../utils/response');
 
 const router = express.Router();
+router.use('/documents', require('./documents'));
 const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const isPositiveId = (value) => /^[1-9]\d*$/.test(String(value));
 const publicRow = (row) => {
