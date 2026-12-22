@@ -89,7 +89,12 @@ const resources = {
 Object.entries(resources).forEach(([path, config]) => {
   const table = config.table;
   router.get('/' + path, asyncRoute(async (req, res) => {
-    const rows = await queryRows('SELECT * FROM ' + table + ' ORDER BY id');
+    const listQuery = path === 'companies'
+      ? 'SELECT id, name, description, website, location, created_at FROM companies ORDER BY id'
+      : 'SELECT c.id, c.name, c.created_at, COUNT(j.id)::integer AS jobs_count ' +
+        'FROM categories c LEFT JOIN jobs j ON j.category_id = c.id ' +
+        'GROUP BY c.id ORDER BY c.id';
+    const rows = await queryRows(listQuery);
     success(res, 'Daftar ' + path + '.', { [config.key]: publicRows(rows) });
   }));
   router.get('/' + path + '/:id', asyncRoute(async (req, res) => {
@@ -186,7 +191,10 @@ router.get('/jobs', asyncRoute(async (req, res) => {
   }
   const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
   const rows = await queryRows(
-    'SELECT j.*, j.employment_type AS job_type, j.location AS location_city, c.name AS company_name, cat.name AS category_name ' +
+    'SELECT j.id, j.company_id, j.category_id, j.title, j.description, ' +
+    'j.salary_min, j.salary_max, j.deadline, j.created_at, ' +
+    'j.employment_type AS job_type, j.location AS location_city, ' +
+    'c.name AS company_name, cat.name AS category_name ' +
     'FROM jobs j JOIN companies c ON c.id = j.company_id JOIN categories cat ON cat.id = j.category_id ' +
     where + ' ORDER BY j.id DESC',
     params,
@@ -286,7 +294,16 @@ router.post('/applications', auth, validate(v.application), asyncRoute(async (re
   success(res, 'Lamaran berhasil dikirim.', publicRow(rows[0]), 201);
 }));
 router.get('/applications', auth, asyncRoute(async (req, res) => {
-  const rows = await queryRows('SELECT * FROM applications ORDER BY id DESC');
+  const rows = await queryRows(
+    'SELECT a.*, applicant.name AS applicant_name, applicant.email AS applicant_email, ' +
+    'j.title AS job_title, j.location AS job_location, j.employment_type AS job_type, ' +
+    'c.name AS company_name, c.location AS company_location ' +
+    'FROM applications a ' +
+    'JOIN users applicant ON applicant.id = a.user_id ' +
+    'JOIN jobs j ON j.id = a.job_id ' +
+    'JOIN companies c ON c.id = j.company_id ' +
+    'ORDER BY a.id DESC',
+  );
   success(res, 'Semua lamaran.', { applications: publicRows(rows) });
 }));
 router.get('/applications/user/:userId', auth, asyncRoute(async (req, res) => {
@@ -369,8 +386,17 @@ router.delete('/jobs/:jobId/bookmark', auth, asyncRoute(async (req, res) => {
 router.get('/bookmarks', auth, asyncRoute(async (req, res) => {
   const bookmarks = await cachedRows(res, 'bookmarks:user:' + req.user.id, async () => {
     const rows = await queryRows(
-      'SELECT b.*, j.title, j.location, c.name AS company_name FROM bookmarks b ' +
-      'JOIN jobs j ON j.id=b.job_id JOIN companies c ON c.id=j.company_id WHERE b.user_id=$1 ORDER BY b.id DESC',
+      'SELECT b.*, j.title AS job_title, j.description AS job_description, ' +
+      'j.location AS job_location, j.employment_type AS job_type, ' +
+      'j.salary_min, j.salary_max, j.deadline, j.created_at AS job_created_at, ' +
+      'j.category_id, cat.name AS category_name, ' +
+      'c.name AS company_name, c.description AS company_description, ' +
+      'c.website AS company_website, c.location AS company_location ' +
+      'FROM bookmarks b ' +
+      'JOIN jobs j ON j.id = b.job_id ' +
+      'JOIN categories cat ON cat.id = j.category_id ' +
+      'JOIN companies c ON c.id = j.company_id ' +
+      'WHERE b.user_id = $1 ORDER BY b.id DESC',
       [req.user.id],
     );
     return publicRows(rows);
