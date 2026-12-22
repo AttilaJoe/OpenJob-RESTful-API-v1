@@ -18,6 +18,10 @@ const publicRow = (row) => {
 };
 const publicRows = (rows) => rows.map(publicRow);
 const notFound = (res, message = 'Data tidak ditemukan.') => res.status(404).json({ status: 'failed', message });
+const validateResourceId = (req, res, next) => {
+  if (!isPositiveId(req.params.id)) return notFound(res);
+  next();
+};
 const badRequest = (res, message = 'Data tidak valid.') => res.status(400).json({ status: 'failed', message });
 const queryRows = async (sql, params = []) => (await db.query(sql, params)).rows;
 
@@ -69,8 +73,7 @@ Object.entries(resources).forEach(([path, config]) => {
     );
     success(res, path + ' berhasil ditambahkan.', publicRow(rows[0]), 201);
   }));
-  router.put('/' + path + '/:id', auth, validate(config.schema), asyncRoute(async (req, res) => {
-    if (!isPositiveId(req.params.id)) return notFound(res);
+  router.put('/' + path + '/:id', auth, validateResourceId, validate(config.schema), asyncRoute(async (req, res) => {
     const keys = config.columns.filter((key) => req.body[key] !== undefined);
     if (!keys.length) return badRequest(res, 'Tidak ada data yang diperbarui.');
     const values = keys.map((key) => req.body[key]);
