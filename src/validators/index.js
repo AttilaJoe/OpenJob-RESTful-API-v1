@@ -15,9 +15,9 @@ exports.login = Joi.object({
 exports.id = Joi.object({ id });
 exports.company = Joi.object({
   name: Joi.string().min(2).max(150).required(),
-  description: Joi.string().allow('', null),
+  description: Joi.string().min(1).required(),
+  location: Joi.string().min(1).max(150).required(),
   website: Joi.string().uri().allow('', null),
-  location: Joi.string().allow('', null),
 });
 exports.category = Joi.object({ name: Joi.string().min(2).max(100).required() });
 exports.job = Joi.object({
