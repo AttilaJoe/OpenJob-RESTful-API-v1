@@ -6,7 +6,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:5000"
+      "value": "http://localhost:3000"
     },
     {
       "key": "accessToken",
@@ -60,7 +60,22 @@
               "raw": "{\"name\":\"Demo User\",\"email\":\"demo@example.com\",\"password\":\"password123\"}"
             },
             "url": "{{baseUrl}}/users"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Registration returns 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Registration response has success status', function () { pm.expect(body.status).to.eql('success'); });",
+                  "pm.test('Registration userId is a string', function () { pm.expect(body.data.userId).to.be.a('string'); });",
+                  "if (body.data && body.data.userId) { pm.collectionVariables.set('userId', body.data.userId); }"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Login",

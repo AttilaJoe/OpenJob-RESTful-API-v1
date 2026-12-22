@@ -14,9 +14,9 @@ app.get('/health', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 app.use('/', routes);
-app.use((req, res) => res.status(404).json({ status: 'fail', message: 'Endpoint tidak ditemukan.' }));
+app.use((req, res) => res.status(404).json({ status: 'failed', message: 'Endpoint tidak ditemukan.' }));
 app.use(errorHandler);
 const host = process.env.HOST || '0.0.0.0';
-const port = Number(process.env.PORT || 5000);
+const port = Number(process.env.PORT || 3000);
 if (require.main === module) app.listen(port, host, () => console.log(`OpenJob API berjalan di http://${host}:${port}`));
 module.exports = app;

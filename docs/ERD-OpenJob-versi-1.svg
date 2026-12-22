@@ -1,12 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
-<rect width="1100" height="760" fill="#ffffff"/><text x="40" y="42" font-family="Arial" font-size="26" font-weight="bold" fill="#111827">ERD - OpenJob RESTful API Versi 1</text>
-<style>.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.head{fill:#dbeafe;stroke:#334155;stroke-width:2}.t{font: bold 18px Arial;fill:#111827}.f{font:15px Arial;fill:#111827}.rel{stroke:#2563eb;stroke-width:3;fill:none}</style>
-<g><rect class="box" x="40" y="90" width="260" height="145" rx="10"/><rect class="head" x="40" y="90" width="260" height="38" rx="10"/><text class="t" x="55" y="116">USERS</text><text class="f" x="55" y="153">PK id</text><text class="f" x="55" y="178">name, email (UNIQUE)</text><text class="f" x="55" y="203">password, role, created_at</text></g>
-<g><rect class="box" x="420" y="90" width="260" height="145" rx="10"/><rect class="head" x="420" y="90" width="260" height="38" rx="10"/><text class="t" x="435" y="116">COMPANIES</text><text class="f" x="435" y="153">PK id</text><text class="f" x="435" y="178">name (UNIQUE)</text><text class="f" x="435" y="203">description, website, location</text></g>
-<g><rect class="box" x="800" y="90" width="260" height="145" rx="10"/><rect class="head" x="800" y="90" width="260" height="38" rx="10"/><text class="t" x="815" y="116">CATEGORIES</text><text class="f" x="815" y="153">PK id</text><text class="f" x="815" y="178">name (UNIQUE)</text><text class="f" x="815" y="203">created_at</text></g>
-<g><rect class="box" x="420" y="330" width="260" height="170" rx="10"/><rect class="head" x="420" y="330" width="260" height="38" rx="10"/><text class="t" x="435" y="356">JOBS</text><text class="f" x="435" y="393">PK id</text><text class="f" x="435" y="418">FK company_id, category_id</text><text class="f" x="435" y="443">title, description, location</text><text class="f" x="435" y="468">type, salary, deadline</text></g>
-<g><rect class="box" x="40" y="560" width="260" height="150" rx="10"/><rect class="head" x="40" y="560" width="260" height="38" rx="10"/><text class="t" x="55" y="586">APPLICATIONS</text><text class="f" x="55" y="623">PK id</text><text class="f" x="55" y="648">FK user_id, job_id</text><text class="f" x="55" y="673">cover_letter, status, created_at</text></g>
-<g><rect class="box" x="420" y="560" width="260" height="150" rx="10"/><rect class="head" x="420" y="560" width="260" height="38" rx="10"/><text class="t" x="435" y="586">BOOKMARKS</text><text class="f" x="435" y="623">PK id</text><text class="f" x="435" y="648">FK user_id, job_id</text><text class="f" x="435" y="673">created_at</text></g>
-<g><rect class="box" x="800" y="560" width="260" height="150" rx="10"/><rect class="head" x="800" y="560" width="260" height="38" rx="10"/><text class="t" x="815" y="586">REFRESH_TOKENS</text><text class="f" x="815" y="623">PK id</text><text class="f" x="815" y="648">FK user_id, token (UNIQUE)</text><text class="f" x="815" y="673">created_at</text></g>
-<path class="rel" d="M300 160 H420 M550 235 V330 M930 235 H680 V350 M170 235 V560 M550 500 V560 M300 630 H420 M680 630 H800 M300 195 H350 V535 H930 V560"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="930" viewBox="0 0 1400 930">
+<rect width="1400" height="930" fill="#ffffff"/>
+<style>
+.title{font: bold 28px Arial;fill:#111827}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.head{fill:#dbeafe;stroke:#334155;stroke-width:2}.name{font:bold 19px Arial;fill:#111827}.field{font:15px Arial;fill:#111827}.rel{stroke:#2563eb;stroke-width:2.8;fill:none}.card{font:bold 16px Arial;fill:#1d4ed8}.note{font:14px Arial;fill:#334155}
+</style>
+<text class="title" x="40" y="45">ERD - OpenJob RESTful API Versi 1</text>
+<!-- USERS -->
+<g><rect class="box" x="40" y="100" width="280" height="175" rx="10"/><rect class="head" x="40" y="100" width="280" height="42" rx="10"/><text class="name" x="58" y="128">USERS</text><text class="field" x="58" y="169">PK id</text><text class="field" x="58" y="195">name</text><text class="field" x="58" y="221">email (UNIQUE), password</text><text class="field" x="58" y="247">role, created_at</text></g>
+<!-- COMPANIES -->
+<g><rect class="box" x="560" y="100" width="280" height="175" rx="10"/><rect class="head" x="560" y="100" width="280" height="42" rx="10"/><text class="name" x="578" y="128">COMPANIES</text><text class="field" x="578" y="169">PK id</text><text class="field" x="578" y="195">name (UNIQUE)</text><text class="field" x="578" y="221">description, website</text><text class="field" x="578" y="247">location, created_at</text></g>
+<!-- CATEGORIES -->
+<g><rect class="box" x="1080" y="100" width="280" height="175" rx="10"/><rect class="head" x="1080" y="100" width="280" height="42" rx="10"/><text class="name" x="1098" y="128">CATEGORIES</text><text class="field" x="1098" y="169">PK id</text><text class="field" x="1098" y="195">name (UNIQUE)</text><text class="field" x="1098" y="221">created_at</text></g>
+<!-- JOBS -->
+<g><rect class="box" x="560" y="390" width="280" height="205" rx="10"/><rect class="head" x="560" y="390" width="280" height="42" rx="10"/><text class="name" x="578" y="418">JOBS</text><text class="field" x="578" y="459">PK id</text><text class="field" x="578" y="485">FK company_id</text><text class="field" x="578" y="511">FK category_id</text><text class="field" x="578" y="537">title, description, location</text><text class="field" x="578" y="563">employment_type, salary, deadline</text></g>
+<!-- APPLICATIONS -->
+<g><rect class="box" x="40" y="690" width="280" height="175" rx="10"/><rect class="head" x="40" y="690" width="280" height="42" rx="10"/><text class="name" x="58" y="718">APPLICATIONS</text><text class="field" x="58" y="759">PK id</text><text class="field" x="58" y="785">FK user_id</text><text class="field" x="58" y="811">FK job_id</text><text class="field" x="58" y="837">cover_letter, status, created_at</text></g>
+<!-- BOOKMARKS -->
+<g><rect class="box" x="560" y="690" width="280" height="175" rx="10"/><rect class="head" x="560" y="690" width="280" height="42" rx="10"/><text class="name" x="578" y="718">BOOKMARKS</text><text class="field" x="578" y="759">PK id</text><text class="field" x="578" y="785">FK user_id</text><text class="field" x="578" y="811">FK job_id</text><text class="field" x="578" y="837">created_at</text></g>
+<!-- REFRESH -->
+<g><rect class="box" x="1080" y="690" width="280" height="175" rx="10"/><rect class="head" x="1080" y="690" width="280" height="42" rx="10"/><text class="name" x="1098" y="718">REFRESH_TOKENS</text><text class="field" x="1098" y="759">PK id</text><text class="field" x="1098" y="785">FK user_id</text><text class="field" x="1098" y="811">token (UNIQUE)</text><text class="field" x="1098" y="837">created_at</text></g>
+<!-- Relationships and cardinalities -->
+<path class="rel" d="M700 275 V390"/><text class="card" x="713" y="300">1</text><text class="card" x="713" y="377">N</text>
+<path class="rel" d="M1220 275 V330 H840 V455"/><text class="card" x="1234" y="300">1</text><text class="card" x="850" y="445">N</text>
+<path class="rel" d="M180 275 V620 H180 V690"/><text class="card" x="193" y="300">1</text><text class="card" x="193" y="680">N</text>
+<path class="rel" d="M560 500 H430 V775 H320"/><text class="card" x="540" y="488">1</text><text class="card" x="330" y="763">N</text>
+<path class="rel" d="M320 225 H430 V650 H700 V690"/><text class="card" x="333" y="213">1</text><text class="card" x="710" y="680">N</text>
+<path class="rel" d="M700 595 V690"/><text class="card" x="713" y="620">1</text><text class="card" x="713" y="680">N</text>
+<path class="rel" d="M320 180 H470 V900 H1220 V865"/><text class="card" x="333" y="168">1</text><text class="card" x="1234" y="883">N</text>
+<text class="note" x="40" y="910">Relasi 1:N pada tabel penghubung merepresentasikan relasi M:N antara USERS dan JOBS.</text>
 </svg>
