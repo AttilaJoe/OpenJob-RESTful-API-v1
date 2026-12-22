@@ -12,7 +12,7 @@ class Listener {
       const payload = JSON.parse(message.content.toString());
       const applicationId = payload.application_id;
 
-      if (!applicationId || !/^[1-9]\\d*$/.test(String(applicationId))) {
+      if (!applicationId || !/^[1-9]\d*$/.test(String(applicationId))) {
         throw new Error('Payload application_id tidak valid.');
       }
 
