@@ -1,6 +1,6 @@
 # OpenJob RESTful API Versi 2
 
-REST API platform pencarian lowongan kerja menggunakan Express.js, PostgreSQL, Redis, RabbitMQ, Multer, Nodemailer, Joi, dan JWT.
+REST API platform pencarian lowongan kerja menggunakan Express.js, PostgreSQL, Redis, RabbitMQ, Multer, Joi, dan JWT. Pemrosesan notifikasi RabbitMQ dijalankan oleh project terpisah di folder `openjob_consumer`.
 
 ## Fitur
 
@@ -10,31 +10,40 @@ REST API platform pencarian lowongan kerja menggunakan Express.js, PostgreSQL, R
 - Penyimpanan metadata dokumen di PostgreSQL serta endpoint daftar, lihat/unduh, dan hapus dokumen.
 - Redis cache untuk detail company, user, application, daftar lamaran per user/job, dan bookmark; TTL cache 1 jam.
 - Cache invalidation setelah perubahan company, user, application, dan bookmark.
-- RabbitMQ untuk mengirim event lamaran secara asynchronous.
-- Worker RabbitMQ mengirim email notifikasi kepada pemilik perusahaan/lowongan menggunakan Nodemailer.
+- RabbitMQ publisher untuk menerbitkan event ketika lamaran berhasil dibuat.
+- Project consumer terpisah di `openjob_consumer` untuk mengambil detail lamaran dan mengirim notifikasi email kepada pemilik perusahaan/lowongan.
 - Validasi Joi, middleware autentikasi, error handler, relasi PostgreSQL, dan unique constraints.
 
-## Persiapan
+## Menjalankan API
 
-Gunakan Node.js 18+ dan PostgreSQL 13+. Siapkan juga Redis, RabbitMQ, dan akun SMTP yang dapat mengirim email.
+Gunakan Node.js 18+ dan PostgreSQL 13+. Siapkan juga Redis dan RabbitMQ.
 
 1. Jalankan PostgreSQL, Redis, dan RabbitMQ.
 2. Buat database sesuai nilai `PGDATABASE`.
-3. Salin `.env.example` menjadi `.env`, lalu isi seluruh konfigurasi PostgreSQL, JWT, Redis, RabbitMQ, dan SMTP. Jangan commit file `.env`.
-4. Jalankan `npm install`.
+3. Salin `.env.example` menjadi `.env`, lalu isi konfigurasi PostgreSQL, JWT, Redis, dan RabbitMQ. Jangan commit file `.env`.
+4. Jalankan `npm install` pada direktori project API.
 5. Jalankan migration dengan `npm run migrate:up`.
 6. Jalankan API dengan `npm run start:dev`.
-7. Buka terminal kedua dan jalankan worker notifikasi dengan `npm run worker:applications`.
 
-API secara default berjalan pada port 3000. Worker harus tetap aktif agar pesan RabbitMQ diproses dan email notifikasi dikirim.
+## Menjalankan Consumer
 
-## Environment variables
+Consumer adalah project independen dan memiliki `package.json` serta environment sendiri.
+
+1. Masuk ke direktori `openjob_consumer`.
+2. Salin `.env.example` menjadi `.env`.
+3. Gunakan konfigurasi PostgreSQL yang menunjuk ke database yang sama dengan API.
+4. Gunakan konfigurasi RabbitMQ yang menunjuk ke broker yang sama dengan API.
+5. Isi konfigurasi SMTP.
+6. Jalankan `npm install`, lalu `npm start`.
+
+Jalankan API dan consumer sebagai dua proses terpisah. API menerbitkan pesan ke queue `openjob.application.created` dengan payload `{ "application_id": "<id>" }`. Consumer membaca pesan tersebut, mengambil data lamaran dari PostgreSQL, lalu mengirim email notifikasi. Consumer melakukan acknowledgement setelah pemrosesan berhasil.
+
+## Environment variables API
 
 - PostgreSQL: `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGHOST`, `PGPORT`.
 - API/JWT: `HOST`, `PORT`, `ACCESS_TOKEN_KEY`, `REFRESH_TOKEN_KEY`.
 - Redis: `REDIS_HOST` (opsional `REDIS_PORT`, default 6379).
 - RabbitMQ: `RABBITMQ_HOST`, `RABBITMQ_PORT`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`.
-- SMTP: `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD`.
 
 Jangan memasukkan kredensial asli ke repository.
 
@@ -54,11 +63,7 @@ Endpoint dokumen berada di `/documents`. Upload menggunakan multipart form-data 
 
 ## Redis cache
 
-TTL cache adalah 3600 detik (1 jam). Respons cache hit menyertakan header `X-Data-Source: cache`; cache miss menyertakan `X-Data-Source: database`.
-
-## RabbitMQ notification
-
-Saat lamaran berhasil dibuat, API menerbitkan pesan dengan payload `{ "application_id": "<id>" }`. Worker mengambil detail lamaran dan pemilik lowongan dari PostgreSQL, lalu mengirim notifikasi ke email pemilik yang terdaftar di database.
+TTL cache adalah 3600 detik (1 jam). Respons cache hit menyertakan header `X-Data-Source: cache`; cache miss menyertakan header `X-Data-Source: database`.
 
 ## Postman
 
