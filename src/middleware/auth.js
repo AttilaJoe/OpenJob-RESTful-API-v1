@@ -16,7 +16,7 @@ module.exports = async (req, res, next) => {
   try {
     payload = jwt.verify(token, process.env.ACCESS_TOKEN_KEY);
   } catch (error) {
-    return res.status(400).json({
+    return res.status(401).json({
       status: 'failed',
       message: 'Access token tidak valid atau kedaluwarsa.',
     });
