@@ -115,8 +115,8 @@ router.put('/authentications', validate(v.refresh), asyncRoute(async (req, res) 
 }));
 router.delete('/authentications', auth, validate(v.refresh), asyncRoute(async (req, res) => {
   const rows = await queryRows(
-    'DELETE FROM refresh_tokens WHERE token = $1 AND user_id = $2 RETURNING id',
-    [req.body.refreshToken, req.user.id],
+    'DELETE FROM refresh_tokens WHERE token = $1 RETURNING id',
+    [req.body.refreshToken],
   );
   if (!rows.length) return badRequest(res, 'Refresh token tidak terdaftar atau tidak valid.');
   success(res, 'Logout berhasil.', null);
